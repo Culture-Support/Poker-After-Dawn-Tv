@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AFTER DAWN POKER • LIVE HIGH STAKES $200/$400 NLH</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Vue 3 Production/Global Build via CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <!-- Google Fonts: Inter & Oswald for TV Broadcast Chyrons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-tv: 'Oswald', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #06090e;
+      color: #f8fafc;
+      font-family: var(--font-sans);
+      min-width: 360px;
+    }
+
+    .font-tv {
+      font-family: var(--font-tv);
+      letter-spacing: 0.04em;
+    }
+
+    .font-mono-code {
+      font-family: var(--font-mono);
+    }
+
+    /* Studio Lighting & Backdrop */
+    .tv-studio-bg {
+      background:
+        radial-gradient(ellipse 80% 55% at 50% 42%, rgba(16, 185, 129, 0.14) 0%, rgba(15, 23, 42, 0.4) 52%, rgba(4, 7, 12, 0.98) 100%),
+        radial-gradient(circle at 18% 12%, rgba(245, 158, 11, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 82% 12%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+        #05080d;
+    }
+
+    /* Cognac Leather Padded Rail */
+    .poker-rail {
+      background: linear-gradient(145deg, #5c2d16 0%, #3a190a 48%, #260f05 100%);
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.88),
+        0 0 0 3px #b4833e,
+        0 0 0 6px #1e130c,
+        inset 0 4px 14px rgba(255, 205, 150, 0.25),
+        inset 0 -8px 20px rgba(0, 0, 0, 0.85);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Brushed Brass Inner Trim */
+    .brass-trim {
+      background: linear-gradient(90deg, #785322, #e5b96c, #9c6e2e, #f3ce85, #785322);
+      padding: 3px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Deep Midnight-Emerald Speedcloth Felt */
+    .poker-felt {
+      background:
+        radial-gradient(ellipse at 50% 48%, #0d4a3a 0%, #083328 58%, #041e18 100%);
+      box-shadow:
+        inset 0 0 65px rgba(0, 0, 0, 0.85),
+        inset 0 0 18px rgba(16, 185, 129, 0.15);
+      position: relative;
+    }
+
+    /* Subtle Suited Speedcloth Pattern */
+    .poker-felt::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      background-image: radial-gradient(#eab308 1px, transparent 1px);
+      background-size: 18px 18px;
+      pointer-events: none;
+    }
+
+    /* Inner Betting Line */
+    .betting-line {
+      border: 1.5px solid rgba(234, 179, 8, 0.26);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.12), inset 0 0 24px rgba(234, 179, 8, 0.08);
+    }
+
+    /* Camera Angle Perspective Mode */
+    .camera-broadcast {
+      transform: perspective(1200px) rotateX(11deg) scale(0.98);
+    }
+    .camera-overhead {
+      transform: perspective(1200px) rotateX(0deg) scale(1);
+    }
+
+    /* Animated Great White Shark Swimming & Biting on Card Stack */
+    @keyframes sharkSwim {
+      0%, 100% {
+        transform: translateY(0px) rotate(-2deg) scale(1);
+      }
+      50% {
+        transform: translateY(-4px) rotate(2.5deg) scale(1.04);
+      }
+    }
+
+    @keyframes jawSnap {
+      0%, 75%, 100% {
+        transform: rotate(0deg);
+      }
+      85% {
+        transform: rotate(16deg);
+      }
+      92% {
+        transform: rotate(-4deg);
+      }
+    }
+
+    @keyframes deckPulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 14px rgba(56, 189, 248, 0.45), 0 6px 14px rgba(0,0,0,0.8);
+      }
+      50% {
+        box-shadow: 0 0 26px rgba(34, 211, 238, 0.85), 0 6px 18px rgba(0,0,0,0.9);
+      }
+    }
+
+    .shark-float {
+      animation: sharkSwim 2.6s ease-in-out infinite;
+    }
+
+    .shark-jaw {
+      transform-origin: 68% 58%;
+      animation: jawSnap 3.4s ease-in-out infinite;
+    }
+
+    .deck-shoe-glow {
+      animation: deckPulseGlow 2.8s ease-in-out infinite;
+    }
+
+    /* Card Deal & Flip Transitions */
+    @keyframes cardDealPop {
+      0% {
+        opacity: 0;
+        transform: translateY(-28px) scale(0.55) rotate(-10deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+    }
+
+    .card-enter {
+      animation: cardDealPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"].poker-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].poker-slider::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981 0%, #f59e0b 65%, #ef4444 100%);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    input[type="range"].poker-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #e2e8f0);
+      border: 3px solid #f59e0b;
+      margin-top: -9px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.65);
+    }
+
+    /* Active Turn Pulse Ring */
+    @keyframes turnHalo {
+      0%, 100% {
+        box-shadow: 0 0 0 2px #f59e0b, 0 0 18px rgba(245, 158, 11, 0.65);
+      }
+      50% {
+        box-shadow: 0 0 0 3px #fde047, 0 0 28px rgba(250, 204, 21, 0.95);
+      }
+    }
+    .active-turn-ring {
+      animation: turnHalo 1.5s infinite;
+    }
+
+    /* Hide scrollbars cleanly inside drawers */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="w-full h-[100dvh] flex flex-col justify-between tv-studio-bg overflow-hidden select-none">
+
+    <!-- ==================== TV BROADCAST HEADER ==================== -->
+    <header class="w-full z-30 px-2.5 sm:px-5 py-1.5 sm:py-2 bg-slate-950/90 border-b border-amber-500/30 backdrop-blur-md flex items-center justify-between gap-2 shrink-0">
+      <!-- Left: Broadcast Live Badge & Show Title -->
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <div class="flex items-center gap-1.5 bg-red-600/95 px-2 py-0.5 rounded text-[10px] sm:text-xs font-extrabold tracking-wider uppercase shadow-md shadow-red-950/60 shrink-0">
+          <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+          <span>LIVE</span>
+        </div>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <h1 class="font-tv text-base sm:text-xl md:text-2xl font-bold tracking-wider bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent truncate">
+              AFTER DAWN POKER
+            </h1>
+            <span class="hidden md:inline-block text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-950/90 text-emerald-300 border border-emerald-500/30">
+              SEASON 14 • HIGH STAKES CASH GAME
+            </span>
+          </div>
+          <p class="text-[10px] sm:text-xs text-slate-300 font-medium tracking-wide truncate">
+            $200/$400 NLH • $120K BUY-IN • HAND #{{ handNumber }} • <span class="text-amber-400 uppercase font-bold">{{ streetLabel }}</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Quick TV HUD Pills + Hamburger Menu (44px Touch Target) -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <!-- Live MySQL Sync Indicator Pill -->
+        <button
+          @click="openDrawer('mysql')"
+          class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-cyan-500/40 text-xs font-medium text-cyan-300 transition min-h-[40px]"
+          title="Inspect Live MySQL Sync & Schema"
+        >
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="font-mono-code text-[11px]">MySQL: {{ mysqlLogs.length }} ops</span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button
+          @click="soundEnabled = !soundEnabled"
+          class="w-11 h-11 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 flex items-center justify-center text-slate-200 transition"
+          :aria-label="soundEnabled ? 'Mute Studio Audio' : 'Unmute Studio Audio'"
+        >
+          <svg v-if="soundEnabled" class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <svg v-else class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+        </button>
+
+        <!-- Mobile-Friendly Hamburger Menu Button (44px x 44px minimum touch target) -->
+        <button
+          @click="menuOpen = !menuOpen"
+          class="w-11 h-11 rounded-xl bg-gradient-to-b from-amber-500/20 to-amber-600/10 hover:from-amber-500/30 border border-amber-500/50 flex flex-col items-center justify-center gap-1.5 text-amber-300 transition shadow-lg"
+          aria-label="Toggle Broadcast HUD Menu"
+        >
+          <span class="w-5 h-0.5 bg-amber-300 rounded-full transition-transform" :class="menuOpen ? 'rotate-45 translate-y-2' : ''"></span>
+          <span class="w-5 h-0.5 bg-amber-300 rounded-full transition-opacity" :class="menuOpen ? 'opacity-0' : ''"></span>
+          <span class="w-5 h-0.5 bg-amber-300 rounded-full transition-transform" :class="menuOpen ? '-rotate-45 -translate-y-2' : ''"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== HAMBURGER BROADCAST HUD DROPDOWN ==================== -->
+    <div
+      v-if="menuOpen"
+      class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex justify-end"
+      @click.self="menuOpen = false"
+    >
+      <div class="w-full max-w-sm bg-slate-950 border-l border-amber-500/40 h-full flex flex-col justify-between p-4 overflow-y-auto">
+        <div>
+          <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div>
+              <h2 class="font-tv text-lg font-bold text-amber-400 tracking-wider">BROADCAST HUD & CONTROL</h2>
+              <p class="text-xs text-slate-400">After Dawn Studio Production Suite</p>
+            </div>
+            <button @click="menuOpen = false" class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-white">
+              ✕
+            </button>
+          </div>
+
+          <!-- Broadcast HUD Overlays -->
+          <div class="mt-4 space-y-2.5">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">TV Studio Overlays</p>
+
+            <button
+              @click="showPotOddsHud = !showPotOddsHud; menuOpen = false"
+              class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 flex items-center justify-between text-left transition"
+            >
+              <div>
+                <div class="text-sm font-semibold text-white">RFID Pot Odds & Equity HUD</div>
+                <div class="text-xs text-slate-400">Live pot odds, SPR & win percentages</div>
+              </div>
+              <span class="px-2 py-0.5 rounded text-xs font-bold" :class="showPotOddsHud ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-slate-800 text-slate-400'">
+                {{ showPotOddsHud ? 'ON' : 'OFF' }}
+              </span>
+            </button>
+
+            <button
+              @click="cameraAngle = cameraAngle === 'broadcast' ? 'overhead' : 'broadcast'; menuOpen = false"
+              class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 flex items-center justify-between text-left transition"
+            >
+              <div>
+                <div class="text-sm font-semibold text-white">Table Camera Angle</div>
+                <div class="text-xs text-slate-400">Switch TV Jib vs. Overhead Rail Cam</div>
+              </div>
+              <span class="px-2 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 uppercase">
+                {{ cameraAngle }}
+              </span>
+            </button>
+
+            <button
+              @click="openDrawer('history')"
+              class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 flex items-center justify-between text-left transition"
+            >
+              <div>
+                <div class="text-sm font-semibold text-white">Broadcast Hand History</div>
+                <div class="text-xs text-slate-400">Review action ticker & past showdowns</div>
+              </div>
+              <span class="text-xs font-bold text-amber-400">VIEW →</span>
+            </button>
+
+            <button
+              @click="openDrawer('mysql')"
+              class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-950/90 to-slate-900 hover:from-cyan-900/80 border border-cyan-500/40 flex items-center justify-between text-left transition"
+            >
+              <div>
+                <div class="text-sm font-semibold text-cyan-300">MySQL Live Sync & SQL Schema</div>
+                <div class="text-xs text-slate-400">Real-time INSERT/UPDATE log + CREATE TABLEs</div>
+              </div>
+              <span class="text-xs font-bold text-cyan-300">SQL →</span>
+            </button>
+          </div>
+
+          <!-- Table Management -->
+          <div class="mt-5 space-y-2.5">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Cash Game Floor Controls</p>
+            <button
+              @click="rebuyAllTo120k(); menuOpen = false"
+              class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/80 border border-emerald-500/40 text-emerald-300 font-semibold text-sm flex items-center justify-between transition"
+            >
+              <span>Top-Up / Rebuy All Stacks to $120,000</span>
+              <span class="font-mono-code text-xs">$120K</span>
+            </button>
+            <button
+              @click="startNewHand(); menuOpen = false"
+              class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/40 text-amber-300 font-semibold text-sm flex items-center justify-between transition"
+            >
+              <span>Force Deal Next Hand</span>
+              <span>↻</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-800 text-[11px] text-slate-500 flex items-center justify-between">
+          <span>RFID TABLE ENGINE v4.2</span>
+          <span>6-MAX $200/$400 NLH</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== DRAWER MODAL: MYSQL SCHEMA & HAND HISTORY ==================== -->
+    <div
+      v-if="activeDrawer"
+      class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-5"
+      @click.self="activeDrawer = null"
+    >
+      <div class="w-full max-w-3xl max-h-[88dvh] bg-slate-950 border border-amber-500/40 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+        <!-- Modal Header -->
+        <div class="px-4 py-3 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button
+              @click="activeDrawer = 'mysql'"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold transition"
+              :class="activeDrawer === 'mysql' ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/50' : 'bg-slate-800 text-slate-400'"
+            >
+              MySQL Live Sync & Schema
+            </button>
+            <button
+              @click="activeDrawer = 'history'"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold transition"
+              :class="activeDrawer === 'history' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50' : 'bg-slate-800 text-slate-400'"
+            >
+              Hand Action Log ({{ handLog.length }})
+            </button>
+          </div>
+          <button @click="activeDrawer = null" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center font-bold">
+            ✕
+          </button>
+        </div>
+
+        <!-- MySQL Content -->
+        <div v-if="activeDrawer === 'mysql'" class="p-4 overflow-y-auto space-y-4 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-cyan-950/30 border border-cyan-500/30 rounded-xl p-3">
+            <div>
+              <div class="font-bold text-cyan-300 text-sm">Connected: mysql://after_dawn_tv@prod-db:3306/high_stakes_poker</div>
+              <div class="text-slate-400 mt-0.5">Every deal, blind, bet, call, raise, and showdown generates live transactional SQL.</div>
+            </div>
+            <button
+              @click="copySqlSchema"
+              class="px-3.5 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition shrink-0"
+            >
+              {{ copiedSql ? '✓ Schema Copied!' : 'Copy Full MySQL Schema' }}
+            </button>
+          </div>
+
+          <!-- Live Query Stream -->
+          <div>
+            <h3 class="font-bold uppercase tracking-wider text-slate-400 mb-1.5">Real-Time Executed Queries (Latest 15)</h3>
+            <div class="bg-black/90 border border-slate-800 rounded-xl p-3 font-mono-code text-[11px] space-y-1.5 max-h-44 overflow-y-auto">
+              <div v-for="(q, idx) in mysqlLogs" :key="idx" class="border-b border-slate-900 pb-1 last:border-none">
+                <span class="text-slate-500">[{{ q.time }}]</span>
+                <span class="text-emerald-400 ml-1">{{ q.sql }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Production MySQL Schema -->
+          <div>
+            <h3 class="font-bold uppercase tracking-wider text-slate-400 mb-1.5">Production MySQL 8.0 Database Schema</h3>
+            <pre class="bg-slate-900/95 border border-slate-800 rounded-xl p-3 font-mono-code text-[11px] text-amber-200/90 overflow-x-auto leading-relaxed">{{ mysqlSchemaText }}</pre>
+          </div>
+        </div>
+
+        <!-- Hand History Content -->
+        <div v-if="activeDrawer === 'history'" class="p-4 overflow-y-auto space-y-2 text-xs">
+          <div v-for="(entry, i) in handLog" :key="i" class="px-3 py-2 rounded-lg bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-2">
+            <span class="text-slate-200">{{ entry.text }}</span>
+            <span class="text-[10px] font-mono-code text-amber-400 shrink-0">{{ entry.street }}</span>
+          </div>
+          <div v-if="handLog.length === 0" class="text-center py-8 text-slate-500">No actions recorded yet.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MAIN TV POKER ARENA ==================== -->
+    <main class="relative flex-1 w-full overflow-hidden flex flex-col items-center justify-center px-2 sm:px-6 py-1 sm:py-2">
+
+      <!-- Optional Top-Left RFID Pot Odds Overlay -->
+      <div
+        v-if="showPotOddsHud"
+        class="hidden lg:flex flex-col gap-1 absolute top-3 left-4 z-20 bg-slate-950/85 border border-amber-500/35 rounded-xl px-3.5 py-2.5 backdrop-blur-md shadow-xl text-xs"
+      >
+        <div class="font-tv text-amber-400 tracking-wider text-sm flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          RFID BROADCAST ANALYTICS
+        </div>
+        <div class="flex justify-between gap-5 text-slate-300">
+          <span>Total Pot:</span>
+          <span class="font-bold text-amber-300">${{ formatChips(totalPot) }}</span>
+        </div>
+        <div class="flex justify-between gap-5 text-slate-300">
+          <span>To Call:</span>
+          <span class="font-bold text-white">${{ formatChips(heroCallAmount) }}</span>
+        </div>
+        <div class="flex justify-between gap-5 text-slate-300">
+          <span>Pot Odds:</span>
+          <span class="font-bold text-emerald-400">{{ potOddsDisplay }}</span>
+        </div>
+        <div class="flex justify-between gap-5 text-slate-300">
+          <span>Hero Hand:</span>
+          <span class="font-bold text-cyan-300">{{ heroHandRankLabel }}</span>
+        </div>
+      </div>
+
+      <!-- Broadcast Ticker Banner (Top Right on Desktop, Subtle Pill on Mobile) -->
+      <div class="w-full max-w-4xl flex items-center justify-between gap-2 mb-1 sm:mb-2 px-1 z-20">
+        <div class="flex items-center gap-2 bg-slate-950/80 border border-slate-800/90 rounded-full px-3 py-1 text-[11px] sm:text-xs text-slate-200 truncate shadow">
+          <span class="text-amber-400 font-bold shrink-0">COMMENTARY:</span>
+          <span class="truncate">{{ broadcastCommentary }}</span>
+        </div>
+        <div v-if="showPotOddsHud" class="lg:hidden shrink-0 bg-slate-950/85 border border-amber-500/40 rounded-full px-2.5 py-1 text-[10px] font-bold text-amber-300">
+          Odds: {{ potOddsDisplay }}
+        </div>
+      </div>
+
+      <!-- ==================== OVAL TV POKER TABLE ==================== -->
+      <div
+        class="relative w-full max-w-[1040px] flex-1 max-h-[540px] sm:max-h-[580px] flex items-center justify-center my-auto"
+        :class="cameraAngle === 'broadcast' ? 'camera-broadcast' : 'camera-overhead'"
+      >
+        <!-- Outer Cognac Leather Rail -->
+        <div class="poker-rail w-[96%] sm:w-[92%] h-[82%] sm:h-[84%] rounded-[130px] sm:rounded-[210px] p-2.5 sm:p-4 flex items-center justify-center relative">
+          <!-- Brushed Brass Trim -->
+          <div class="brass-trim w-full h-full rounded-[118px] sm:rounded-[194px] flex items-center justify-center">
+            <!-- Midnight-Emerald Speedcloth Felt -->
+            <div class="poker-felt w-full h-full rounded-[115px] sm:rounded-[190px] flex flex-col items-center justify-center relative">
+              <!-- Inner Gold Betting Line -->
+              <div class="betting-line w-[84%] h-[76%] rounded-[92px] sm:rounded-[155px] flex flex-col items-center justify-center relative">
+
+                <!-- Glowing Center Show Logo Watermark -->
+                <div class="pointer-events-none flex flex-col items-center justify-center opacity-35 select-none">
+                  <div class="font-tv text-lg sm:text-3xl md:text-4xl font-bold tracking-[0.2em] text-amber-300 drop-shadow">
+                    AFTER DAWN POKER
+                  </div>
+                  <div class="text-[9px] sm:text-xs tracking-[0.35em] text-emerald-200 font-semibold uppercase mt-0.5">
+                    HIGH STAKES CASH GAME • $200 / $400
+                  </div>
+                </div>
+
+                <!-- ==================== STUDIO DEALER & ANIMATED SHARK CARD STACK (TOP CENTER) ==================== -->
+                <div class="absolute -top-9 sm:-top-11 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center">
+                  <!-- Dealer Nameplate -->
+                  <div class="bg-slate-950/95 border border-amber-500/60 px-2.5 py-0.5 rounded-full shadow-lg flex items-center gap-1.5 mb-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
+                    <span class="font-tv text-[10px] sm:text-xs font-bold tracking-wider text-amber-300">STUDIO DEALER</span>
+                  </div>
+
+                  <!-- Animated Great White Shark on 3D Card Stack -->
+                  <div
+                    class="relative w-20 h-12 sm:w-24 sm:h-14 rounded-xl bg-gradient-to-b from-slate-800 via-slate-900 to-black border-2 border-cyan-400/70 deck-shoe-glow flex items-center justify-center overflow-visible"
+                    title="Animated Shark Card Shoe"
+                  >
+                    <!-- Stacked Card Edges Effect -->
+                    <div class="absolute inset-x-1.5 bottom-1 h-2.5 rounded-b-lg bg-gradient-to-r from-slate-200 via-white to-slate-300 border-t border-slate-400 shadow-inner"></div>
+                    <div class="absolute inset-x-2 bottom-2.5 h-2 rounded-t bg-gradient-to-r from-blue-900 via-cyan-800 to-blue-900 border border-cyan-400/40"></div>
+
+                    <!-- Animated Great White Shark SVG Emblem -->
+                    <svg class="w-16 h-11 sm:w-20 sm:h-12 -mt-2 shark-float drop-shadow-[0_4px_10px_rgba(34,211,238,0.65)]" viewBox="0 0 120 64" fill="none">
+                      <defs>
+                        <linearGradient id="sharkMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#f8fafc" />
+                          <stop offset="45%" stop-color="#38bdf8" />
+                          <stop offset="100%" stop-color="#0f172a" />
+                        </linearGradient>
+                        <linearGradient id="sharkBelly" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stop-color="#e0f2fe" />
+                          <stop offset="100%" stop-color="#94a3b8" />
+                        </linearGradient>
+                      </defs>
+                      <!-- Dorsal Fin -->
+                      <path d="M52 22 L62 4 L71 22 Z" fill="url(#sharkMetal)" stroke="#7dd3fc" stroke-width="1"/>
+                      <!-- Tail Fin -->
+                      <path d="M18 34 L4 18 L11 35 L5 50 L20 39 Z" fill="url(#sharkMetal)" stroke="#38bdf8" stroke-width="1"/>
+                      <!-- Main Torpedo Body -->
+                      <path d="M16 35 C34 18, 76 16, 108 32 C94 41, 52 46, 16 35 Z" fill="url(#sharkMetal)" stroke="#bae6fd" stroke-width="1.2"/>
+                      <!-- Silver Belly -->
+                      <path d="M24 36 C48 44, 78 42, 96 36 C76 38, 48 39, 24 36 Z" fill="url(#sharkBelly)" />
+                      <!-- Animated Lower Jaw & Razor Teeth -->
+                      <g class="shark-jaw">
+                        <path d="M78 36 L104 34 L94 44 L76 41 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+                        <!-- White Teeth -->
+                        <path d="M84 35 L86 38 L88 35 L90 38 L92 35 L94 38 L96 35 L98 38 L100 35" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round"/>
+                      </g>
+                      <!-- Pectoral Fin -->
+                      <path d="M56 37 L44 54 L65 41 Z" fill="#0284c7" stroke="#7dd3fc" stroke-width="1"/>
+                      <!-- Glowing Neon Eye & Gill Slits -->
+                      <circle cx="91" cy="28" r="2.2" fill="#f43f5e" />
+                      <circle cx="91.5" cy="27.5" r="0.8" fill="#ffffff" />
+                      <path d="M72 28 L70 35 M75 28 L73 35 M78 28 L76 35" stroke="#0f172a" stroke-width="1.3" stroke-linecap="round"/>
+                    </svg>
+
+                    <!-- Flying Card Animation Spark -->
+                    <div
+                      v-if="dealingPulse"
+                      class="absolute -bottom-3 w-6 h-8 rounded bg-gradient-to-br from-amber-400 to-red-600 border border-white shadow-lg animate-ping"
+                    ></div>
+                  </div>
+                </div>
+
+                <!-- ==================== CENTER POT & COMMUNITY BOARD (FLOP / TURN / RIVER) ==================== -->
+                <div class="z-20 flex flex-col items-center justify-center gap-1.5 sm:gap-2 mt-2">
+                  <!-- Total Pot Chyron -->
+                  <div class="bg-slate-950/90 border border-amber-400/60 px-3.5 sm:px-5 py-1 rounded-full shadow-xl flex items-center gap-2">
+                    <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-amber-400">POT</span>
+                    <span class="font-tv text-base sm:text-xl font-bold text-white tracking-wide">${{ formatChips(totalPot) }}</span>
+                    <span v-if="sidePotInfo" class="text-[10px] text-emerald-300 font-semibold">({{ sidePotInfo }})</span>
+                  </div>
+
+                  <!-- 5 Community Card Slots (Flop 1-3, Turn 4, River 5) -->
+                  <div class="flex items-center justify-center gap-1.5 sm:gap-2.5 min-h-[58px] sm:min-h-[82px]">
+                    <div
+                      v-for="slotIndex in 5"
+                      :key="slotIndex"
+                      class="w-10 h-14 sm:w-14 sm:h-20 rounded-lg flex items-center justify-center transition-all"
+                      :class="communityCards[slotIndex - 1]
+                        ? 'bg-white shadow-[0_8px_20px_rgba(0,0,0,0.75)] border border-slate-300 card-enter'
+                        : 'bg-emerald-950/55 border border-dashed border-amber-400/25'"
+                    >
+                      <template v-if="communityCards[slotIndex - 1]">
+                        <div class="w-full h-full p-1 flex flex-col justify-between leading-none" :class="isRedSuit(communityCards[slotIndex - 1].suit) ? 'text-red-600' : 'text-slate-900'">
+                          <div class="text-xs sm:text-base font-extrabold tracking-tighter">{{ communityCards[slotIndex - 1].rank }}</div>
+                          <div class="text-base sm:text-2xl self-center">{{ suitSymbol(communityCards[slotIndex - 1].suit) }}</div>
+                          <div class="text-[9px] sm:text-xs font-bold self-end rotate-180">{{ communityCards[slotIndex - 1].rank }}</div>
+                        </div>
+                      </template>
+                      <template v-else>
+                        <span class="text-[8px] sm:text-[10px] font-bold uppercase tracking-widest text-amber-300/30">
+                          {{ slotIndex <= 3 ? 'FLOP' : slotIndex === 4 ? 'TURN' : 'RIVER' }}
+                        </span>
+                      </template>
+                    </div>
+                  </div>
+
+                  <!-- Winner Banner / Next Hand CTA on Showdown -->
+                  <div v-if="stage === 'showdown'" class="mt-0.5 flex flex-col sm:flex-row items-center gap-2 bg-slate-950/95 border border-amber-400 px-3.5 py-1.5 rounded-xl shadow-2xl">
+                    <span class="text-xs sm:text-sm font-bold text-amber-300 text-center">{{ winnerAnnouncement }}</span>
+                    <button
+                      @click="startNewHand"
+                      class="px-3 py-1 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-extrabold text-xs uppercase tracking-wider shadow cursor-pointer"
+                    >
+                      Deal Next Hand →
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== 6 PLAYER SEATS AROUND THE TV TABLE ==================== -->
+        <div
+          v-for="(player, idx) in players"
+          :key="player.id"
+          class="absolute z-30 transition-all duration-300"
+          :class="seatPositionClass(idx)"
+        >
+          <div
+            class="relative flex flex-col items-center"
+            :class="{ 'opacity-45 grayscale': player.folded }"
+          >
+            <!-- Dealer Button (D) & Blind Chips -->
+            <div class="flex items-center gap-1 mb-0.5">
+              <span
+                v-if="dealerIndex === idx"
+                class="w-5 h-5 rounded-full bg-gradient-to-b from-white to-slate-300 text-slate-950 font-black text-[10px] flex items-center justify-center border-2 border-amber-500 shadow"
+                title="Dealer Button"
+              >D</span>
+              <span
+                v-if="player.currentBet > 0"
+                class="px-2 py-0.5 rounded-full bg-slate-950/95 border border-amber-400/70 text-[10px] sm:text-xs font-bold text-amber-300 shadow"
+              >
+                ${{ formatChips(player.currentBet) }}
+              </span>
+            </div>
+
+            <!-- Hole Cards + RFID Win Equity Badge -->
+            <div class="flex items-center gap-1 mb-1 relative">
+              <div
+                v-for="(card, cIdx) in player.cards"
+                :key="cIdx"
+                class="w-8 h-11 sm:w-11 sm:h-15 rounded-md border shadow-lg flex items-center justify-center transition-transform"
+                :class="shouldRevealCards(player)
+                  ? 'bg-white border-slate-300'
+                  : 'bg-gradient-to-br from-blue-900 via-slate-900 to-cyan-950 border-cyan-400/50'"
+              >
+                <template v-if="shouldRevealCards(player)">
+                  <div class="w-full h-full p-0.5 sm:p-1 flex flex-col justify-between leading-none" :class="isRedSuit(card.suit) ? 'text-red-600' : 'text-slate-900'">
+                    <span class="text-[10px] sm:text-xs font-extrabold">{{ card.rank }}</span>
+                    <span class="text-xs sm:text-base self-center">{{ suitSymbol(card.suit) }}</span>
+                  </div>
+                </template>
+                <template v-else>
+                  <!-- Shark Fin Card Back Motif -->
+                  <div class="w-5 h-7 rounded border border-cyan-400/30 flex items-center justify-center text-[9px] text-cyan-300/70 font-bold">
+                    🦈
+                  </div>
+                </template>
+              </div>
+
+              <!-- TV RFID Win % Pill (Shown on Hero or All-In / Showdown) -->
+              <div
+                v-if="!player.folded && (player.isHero || stage === 'showdown' || isAllInRunout)"
+                class="ml-0.5 px-1.5 py-0.5 rounded bg-slate-950/95 border border-emerald-400/60 text-[10px] sm:text-[11px] font-extrabold text-emerald-300 shadow"
+              >
+                {{ player.winEquity }}%
+              </div>
+            </div>
+
+            <!-- TV Broadcast Player Nameplate Chyron -->
+            <div
+              class="min-w-[116px] sm:min-w-[144px] rounded-xl bg-slate-950/95 border px-2.5 py-1 sm:py-1.5 shadow-2xl backdrop-blur-md transition-all"
+              :class="[
+                activePlayerIndex === idx && stage !== 'showdown' ? 'active-turn-ring border-amber-400' : 'border-slate-700/90',
+                winnerIds.includes(player.id) ? 'ring-2 ring-emerald-400 border-emerald-400' : ''
+              ]"
+            >
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="font-tv text-[11px] sm:text-xs font-bold tracking-wider uppercase truncate" :class="player.isHero ? 'text-amber-300' : 'text-white'">
+                  {{ player.name }}
+                </span>
+                <span
+                  v-if="player.lastAction"
+                  class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded"
+                  :class="actionBadgeClass(player.lastAction)"
+                >
+                  {{ player.lastAction }}
+                </span>
+              </div>
+              <div class="flex items-center justify-between mt-0.5">
+                <span class="font-mono-code text-xs sm:text-sm font-bold text-emerald-400">
+                  ${{ formatChips(player.chips) }}
+                </span>
+                <span class="text-[9px] text-slate-400 font-semibold">
+                  {{ Math.round(player.chips / 400) }} BB
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== VUE 3 INTERACTIVE BETTING & RAISE CONTROL BAR ==================== -->
+    <footer class="w-full z-30 bg-slate-950/95 border-t border-amber-500/35 px-2.5 sm:px-6 py-2 sm:py-2.5 backdrop-blur-lg shrink-0">
+      <div class="max-w-5xl mx-auto flex flex-col gap-2">
+
+        <!-- Top Row: Quick Raise Multipliers (2x, 3x, 5x, ALL-IN) + Custom Slider -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <!-- Multiplier Pills -->
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-400 hidden sm:inline">Raise Size:</span>
+            <button
+              @click="setMultiplierRaise(2)"
+              :disabled="!isHeroTurn"
+              class="min-h-[38px] px-2.5 sm:px-3.5 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-40 border border-amber-500/40 text-amber-300 font-extrabold text-xs transition cursor-pointer"
+            >
+              2x <span class="hidden md:inline text-slate-400 font-normal">(${{ formatChips(calcMultiplierAmount(2)) }})</span>
+            </button>
+            <button
+              @click="setMultiplierRaise(3)"
+              :disabled="!isHeroTurn"
+              class="min-h-[38px] px-2.5 sm:px-3.5 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-40 border border-amber-500/40 text-amber-300 font-extrabold text-xs transition cursor-pointer"
+            >
+              3x <span class="hidden md:inline text-slate-400 font-normal">(${{ formatChips(calcMultiplierAmount(3)) }})</span>
+            </button>
+            <button
+              @click="setMultiplierRaise(5)"
+              :disabled="!isHeroTurn"
+              class="min-h-[38px] px-2.5 sm:px-3.5 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-40 border border-amber-500/40 text-amber-300 font-extrabold text-xs transition cursor-pointer"
+            >
+              5x <span class="hidden md:inline text-slate-400 font-normal">(${{ formatChips(calcMultiplierAmount(5)) }})</span>
+            </button>
+            <button
+              @click="setAllInRaise()"
+              :disabled="!isHeroTurn"
+              class="min-h-[38px] px-3 sm:px-4 rounded-lg bg-gradient-to-r from-red-700 to-rose-600 hover:from-red-600 hover:to-rose-500 disabled:opacity-40 border border-red-400/50 text-white font-black text-xs tracking-wider uppercase shadow transition cursor-pointer"
+            >
+              ALL-IN
+            </button>
+          </div>
+
+          <!-- Custom Raise Slider & Readout -->
+          <div class="flex items-center gap-2.5 flex-1 min-w-[210px] max-w-md">
+            <input
+              type="range"
+              class="poker-slider flex-1"
+              :min="minRaiseTarget"
+              :max="maxHeroTotalBet"
+              :step="200"
+              v-model.number="raiseAmount"
+              :disabled="!isHeroTurn || maxHeroTotalBet <= minRaiseTarget"
+            />
+            <div class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 font-mono-code text-xs sm:text-sm font-bold text-amber-300 min-w-[86px] text-right">
+              ${{ formatChips(raiseAmount) }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Primary Action Buttons (44px+ Touch Targets) -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-3">
+          <!-- FOLD -->
+          <button
+            @click="heroFold"
+            :disabled="!isHeroTurn"
+            class="min-h-[46px] sm:min-h-[50px] rounded-xl bg-gradient-to-b from-slate-800 to-slate-900 hover:from-rose-950 hover:to-slate-900 disabled:opacity-40 border border-slate-600 hover:border-rose-500/60 text-slate-200 hover:text-rose-200 font-tv text-sm sm:text-lg font-bold tracking-wider uppercase shadow-lg transition cursor-pointer"
+          >
+            FOLD
+          </button>
+
+          <!-- CHECK / CALL -->
+          <button
+            @click="heroCheckOrCall"
+            :disabled="!isHeroTurn"
+            class="min-h-[46px] sm:min-h-[50px] rounded-xl bg-gradient-to-b from-emerald-600 to-emerald-800 hover:from-emerald-500 hover:to-emerald-700 disabled:opacity-40 border border-emerald-400/60 text-white font-tv text-sm sm:text-lg font-bold tracking-wider uppercase shadow-lg shadow-emerald-950/60 transition cursor-pointer"
+          >
+            {{ heroCallAmount === 0 ? 'CHECK' : 'CALL $' + formatChips(heroCallAmount) }}
+          </button>
+
+          <!-- BET / RAISE TO -->
+          <button
+            @click="heroRaise"
+            :disabled="!isHeroTurn || hero.chips <= heroCallAmount"
+            class="min-h-[46px] sm:min-h-[50px] rounded-xl bg-gradient-to-b from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 disabled:opacity-40 border border-yellow-200/70 text-slate-950 font-tv text-sm sm:text-lg font-black tracking-wider uppercase shadow-lg shadow-amber-950/60 transition cursor-pointer"
+          >
+            {{ currentHighestBet === 0 ? 'BET $' + formatChips(raiseAmount) : 'RAISE TO $' + formatChips(raiseAmount) }}
+          </button>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const { createApp, ref, computed, onMounted } = Vue;
+
+    createApp({
+      setup() {
+        // UI & Broadcast State
+        const menuOpen = ref(false);
+        const activeDrawer = ref(null); // 'mysql' | 'history' | null
+        const showPotOddsHud = ref(true);
+        const cameraAngle = ref('broadcast'); // 'broadcast' | 'overhead'
+        const soundEnabled = ref(true);
+        const copiedSql = ref(false);
+        const dealingPulse = ref(false);
+
+        // Game Blinds & Stakes ($200 / $400 NLH, $120,000 Starting Stacks)
+        const SMALL_BLIND = 200;
+        const BIG_BLIND = 400;
+        const STARTING_CHIPS = 120000;
+
+        // 6-Max TV Lineup (Seat 0 is Hero at Bottom Center, Studio Dealer sits Top Center above table)
+        const players = ref([
+          { id: 1, seat: 1, name: 'YOU (HERO)', chips: STARTING_CHIPS, cards: [], folded: false, allIn: false, currentBet: 0, totalHandInvested: 0, lastAction: '', isHero: true, style: 'hero', winEquity: 50 },
+          { id: 2, seat: 2, name: "VIKTOR 'ISILDUR'", chips: STARTING_CHIPS, cards: [], folded: false, allIn: false, currentBet: 0, totalHandInvested: 0, lastAction: '', isHero: false, style: 'lag', winEquity: 16 },
+          { id: 3, seat: 3, name: "PHIL 'THE BRAT'", chips: STARTING_CHIPS, cards: [], folded: false, allIn: false, currentBet: 0, totalHandInvested: 0, lastAction: '', isHero: false, style: 'tight', winEquity: 17 },
+          { id: 4, seat: 4, name: "TOM 'DURRRR'", chips: STARTING_CHIPS, cards: [], folded: false, allIn: false, currentBet: 0, totalHandInvested: 0, lastAction: '', isHero: false, style: 'lag', winEquity: 17 },
+          { id: 5, seat: 5, name: "DANIEL 'KIDPOKER'", chips: STARTING_CHIPS, cards: [], folded: false, allIn: false, currentBet: 0, totalHandInvested: 0, lastAction: '', isHero: false, style: 'balanced', winEquity: 17 },
+          { id: 6, seat: 6, name: "PATRIK 'ICEMAN'", chips: STARTING_CHIPS, cards: [], folded: false, allIn: false, currentBet: 0, totalHandInvested: 0, lastAction: '', isHero: false, style: 'tag', winEquity: 17 },
+        ]);
+
+        // Hand State
+        const handNumber = ref(0);
+        const dealerIndex = ref(0);
+        const activePlayerIndex = ref(0);
+        const stage = ref('preflop'); // 'preflop' | 'flop' | 'turn' | 'river' | 'showdown'
+        const deck = ref([]);
+        const communityCards = ref([]);
+        const pot = ref(0);
+        const currentHighestBet = ref(0);
+        const lastRaiseIncrement = ref(BIG_BLIND);
+        const raiseAmount = ref(1200);
+        const actedThisRound = ref(new Set());
+        const winnerIds = ref([]);
+        const winnerAnnouncement = ref('');
+        const sidePotInfo = ref('');
+        const broadcastCommentary = ref('Welcome to After Dawn Poker! $200/$400 No-Limit Hold’em live from the studio.');
+        const handLog = ref([]);
+        const mysqlLogs = ref([]);
+
+        // Full Production MySQL Schema String
+        const mysqlSchemaText = `-- AFTER DAWN POKER - HIGH STAKES CASH GAME ($200/$400 NLH)
+-- Production MySQL 8.0 Schema
+
+CREATE DATABASE IF NOT EXISTS high_stakes_poker CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE high_stakes_poker;
+
+CREATE TABLE poker_games (
+  game_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  show_title VARCHAR(100) NOT NULL DEFAULT 'AFTER DAWN POKER',
+  small_blind INT UNSIGNED NOT NULL DEFAULT 200,
+  big_blind INT UNSIGNED NOT NULL DEFAULT 400,
+  starting_stack INT UNSIGNED NOT NULL DEFAULT 120000,
+  max_seats TINYINT UNSIGNED NOT NULL DEFAULT 6,
+  status ENUM('ACTIVE', 'PAUSED', 'COMPLETED') DEFAULT 'ACTIVE',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE players (
+  player_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  screen_name VARCHAR(64) NOT NULL UNIQUE,
+  tv_moniker VARCHAR(64) NOT NULL,
+  is_human BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE table_seats (
+  seat_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  game_id BIGINT UNSIGNED NOT NULL,
+  seat_number TINYINT UNSIGNED NOT NULL CHECK (seat_number BETWEEN 1 AND 6),
+  player_id BIGINT UNSIGNED NOT NULL,
+  chips INT UNSIGNED NOT NULL DEFAULT 120000,
+  is_sitting_out BOOLEAN NOT NULL DEFAULT FALSE,
+  UNIQUE KEY uq_game_seat (game_id, seat_number),
+  FOREIGN KEY (game_id) REFERENCES poker_games(game_id),
+  FOREIGN KEY (player_id) REFERENCES players(player_id)
+);
+
+CREATE TABLE hands (
+  hand_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  game_id BIGINT UNSIGNED NOT NULL,
+  hand_number INT UNSIGNED NOT NULL,
+  dealer_seat TINYINT UNSIGNED NOT NULL,
+  board_cards VARCHAR(20) DEFAULT '',
+  total_pot INT UNSIGNED NOT NULL DEFAULT 0,
+  winner_player_id BIGINT UNSIGNED NULL,
+  winning_hand_desc VARCHAR(64) NULL,
+  played_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (game_id) REFERENCES poker_games(game_id)
+);
+
+CREATE TABLE hand_actions (
+  action_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  hand_id BIGINT UNSIGNED NOT NULL,
+  player_id BIGINT UNSIGNED NOT NULL,
+  street ENUM('PREFLOP', 'FLOP', 'TURN', 'RIVER', 'SHOWDOWN') NOT NULL,
+  action_type ENUM('POST_SB', 'POST_BB', 'FOLD', 'CHECK', 'CALL', 'BET', 'RAISE', 'ALL_IN') NOT NULL,
+  amount INT UNSIGNED NOT NULL DEFAULT 0,
+  pot_after INT UNSIGNED NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (hand_id) REFERENCES hands(hand_id),
+  FOREIGN KEY (player_id) REFERENCES players(player_id)
+);`;
+
+        // Web Audio API Subtle Chip & Card Sound Synthesizer (No external URLs needed)
+        let audioCtx = null;
+        function playStudioSound(type) {
+          if (!soundEnabled.value) return;
+          try {
+            if (!audioCtx) {
+              audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'card') {
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(520, now);
+              osc.frequency.exponentialRampToValueAtTime(160, now + 0.06);
+              gain.gain.setValueAtTime(0.08, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+              osc.start(now);
+              osc.stop(now + 0.06);
+            } else if (type === 'chip') {
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(1250, now);
+              osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+              gain.gain.setValueAtTime(0.09, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+              osc.start(now);
+              osc.stop(now + 0.08);
+            } else if (type === 'win') {
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(440, now);
+              osc.frequency.setValueAtTime(554.37, now + 0.09);
+              osc.frequency.setValueAtTime(659.25, now + 0.18);
+              gain.gain.setValueAtTime(0.11, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+              osc.start(now);
+              osc.stop(now + 0.38);
+            }
+          } catch (e) {
+            // Ignore audio restrictions if blocked
+          }
+        }
+
+        // MySQL Query Logger
+        function logMySql(sql) {
+          const now = new Date();
+          const time = now.toTimeString().split(' ')[0];
+          mysqlLogs.value.unshift({ time, sql });
+          if (mysqlLogs.value.length > 40) mysqlLogs.value.pop();
+        }
+
+        // Hand Action Logger
+        function logAction(text) {
+          handLog.value.unshift({
+            text,
+            street: stage.value.toUpperCase()
+          });
+          if (handLog.value.length > 60) handLog.value.pop();
+        }
+
+        // Seat Positioning around Oval TV Table (6 Players + Top Center Dealer Shoe)
+        function seatPositionClass(idx) {
+          const positions = [
+            // Seat 0: Hero (Bottom Center)
+            '-bottom-6 sm:-bottom-7 left-1/2 -translate-x-1/2',
+            // Seat 1: Bottom Left
+            'bottom-3 sm:bottom-5 left-0 sm:left-2',
+            // Seat 2: Top Left
+            'top-3 sm:top-5 left-0 sm:left-2',
+            // Seat 3: Top Right (Leaves Top Center clear for Dealer + Shark Stack!)
+            'top-3 sm:top-5 right-0 sm:right-2',
+            // Seat 4: Bottom Right
+            'bottom-3 sm:bottom-5 right-0 sm:right-2',
+            // Seat 5: Mid Right / Lower-Right Wing balanced
+            'top-1/2 -translate-y-1/2 -right-1 sm:right-0'
+          ];
+          // Better 6-max symmetry around the Top-Center Shark Dealer:
+          // 0: Bottom Center (Hero)
+          // 1: Bottom Left
+          // 2: Top Left
+          // 3: Top Right
+          // 4: Mid Right
+          // 5: Bottom Right
+          const balanced6Max = [
+            '-bottom-6 sm:-bottom-7 left-1/2 -translate-x-1/2',      // Seat 1: Hero (Bottom Center)
+            'bottom-2 sm:bottom-4 left-1 sm:left-4',                 // Seat 2: Bottom Left
+            'top-2 sm:top-4 left-1 sm:left-4',                       // Seat 3: Top Left
+            'top-2 sm:top-4 right-1 sm:right-4',                     // Seat 4: Top Right
+            'bottom-2 sm:bottom-4 right-1 sm:right-4',               // Seat 5: Bottom Right
+            'top-1/2 -translate-y-1/2 -left-1 sm:left-0'             // Seat 6: Mid Left
+          ];
+          return balanced6Max[idx] || positions[0];
+        }
+
+        // Computed Helpers
+        const hero = computed(() => players.value[0]);
+
+        const totalPot = computed(() => {
+          return pot.value + players.value.reduce((acc, p) => acc + p.currentBet, 0);
+        });
+
+        const isHeroTurn = computed(() => {
+          return stage.value !== 'showdown' &&
+            activePlayerIndex.value === 0 &&
+            !hero.value.folded &&
+            !hero.value.allIn;
+        });
+
+        const heroCallAmount = computed(() => {
+          const diff = currentHighestBet.value - hero.value.currentBet;
+          return Math.max(0, Math.min(diff, hero.value.chips));
+        });
+
+        const minRaiseTarget = computed(() => {
+          const base = currentHighestBet.value === 0 ? BIG_BLIND : currentHighestBet.value + lastRaiseIncrement.value;
+          return Math.min(base, maxHeroTotalBet.value);
+        });
+
+        const maxHeroTotalBet = computed(() => {
+          return hero.value.currentBet + hero.value.chips;
+        });
+
+        const isAllInRunout = computed(() => {
+          const active = players.value.filter(p => !p.folded);
+          const canAct = active.filter(p => !p.allIn);
+          return active.length > 1 && canAct.length <= 1;
+        });
+
+        const streetLabel = computed(() => {
+          const labels = {
+            preflop: 'PRE-FLOP',
+            flop: 'THE FLOP',
+            turn: 'THE TURN',
+            river: 'THE RIVER',
+            showdown: 'SHOWDOWN'
+          };
+          return labels[stage.value] || 'LIVE';
+        });
+
+        const potOddsDisplay = computed(() => {
+          if (heroCallAmount.value <= 0) return 'FREE CHECK';
+          const ratio = (totalPot.value / heroCallAmount.value).toFixed(1);
+          const pct = Math.round((heroCallAmount.value / (totalPot.value + heroCallAmount.value)) * 100);
+          return `${ratio}:1 (${pct}%)`;
+        });
+
+        const heroHandRankLabel = computed(() => {
+          if (hero.value.cards.length < 2) return '—';
+          const evalRes = evaluateBestHand([...hero.value.cards, ...communityCards.value]);
+          return evalRes.name;
+        });
+
+        // Formatting & Card Display Helpers
+        function formatChips(val) {
+          return Number(val || 0).toLocaleString('en-US');
+        }
+
+        function isRedSuit(suit) {
+          return suit === 'H' || suit === 'D';
+        }
+
+        function suitSymbol(suit) {
+          return { S: '♠', H: '♥', D: '♦', C: '♣' }[suit] || '';
+        }
+
+        function shouldRevealCards(player) {
+          if (player.isHero) return true;
+          if (stage.value === 'showdown' && !player.folded) return true;
+          if (isAllInRunout.value && !player.folded) return true;
+          return false;
+        }
+
+        function actionBadgeClass(action) {
+          if (action.includes('FOLD')) return 'bg-slate-800 text-slate-400';
+          if (action.includes('ALL-IN')) return 'bg-red-600 text-white';
+          if (action.includes('RAISE') || action.includes('BET')) return 'bg-amber-500 text-slate-950';
+          if (action.includes('CALL')) return 'bg-emerald-600 text-white';
+          return 'bg-sky-700 text-white';
+        }
+
+        // Betting Multiplier Helpers (2x, 3x, 5x, All-In)
+        function calcMultiplierAmount(mult) {
+          const base = currentHighestBet.value > 0 ? currentHighestBet.value : BIG_BLIND;
+          const target = base * mult;
+          return Math.min(Math.max(target, minRaiseTarget.value), maxHeroTotalBet.value);
+        }
+
+        function setMultiplierRaise(mult) {
+          raiseAmount.value = calcMultiplierAmount(mult);
+        }
+
+        function setAllInRaise() {
+          raiseAmount.value = maxHeroTotalBet.value;
+        }
+
+        // Deck Creation & Shuffle
+        function createShuffledDeck() {
+          const suits = ['S', 'H', 'D', 'C'];
+          const ranks = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
+          const d = [];
+          for (const s of suits) {
+            for (let i = 0; i < ranks.length; i++) {
+              d.push({ rank: ranks[i], value: i + 2, suit: s });
+            }
+          }
+          for (let i = d.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [d[i], d[j]] = [d[j], d[i]];
+          }
+          return d;
+        }
+
+        function triggerSharkDealPulse() {
+          dealingPulse.value = true;
+          playStudioSound('card');
+          setTimeout(() => { dealingPulse.value = false; }, 320);
+        }
+
+        // Post Chips Helper
+        function commitChips(player, amount) {
+          const actual = Math.min(amount, player.chips);
+          player.chips -= actual;
+          player.currentBet += actual;
+          player.totalHandInvested += actual;
+          if (player.chips === 0) {
+            player.allIn = true;
+          }
+          return actual;
+        }
+
+        // Start a New Hand
+        function startNewHand() {
+          // Auto-rebuy any busted AI pros so the TV cash game stays 6-handed
+          players.value.forEach(p => {
+            if (p.chips < BIG_BLIND * 2) {
+              p.chips = STARTING_CHIPS;
+              logMySql(`UPDATE table_seats SET chips = 120000 WHERE player_id = ${p.id}; -- Auto-Rebuy`);
+            }
+          });
+
+          handNumber.value += 1;
+          dealerIndex.value = (dealerIndex.value + 1) % players.value.length;
+          stage.value = 'preflop';
+          deck.value = createShuffledDeck();
+          communityCards.value = [];
+          pot.value = 0;
+          currentHighestBet.value = BIG_BLIND;
+          lastRaiseIncrement.value = BIG_BLIND;
+          actedThisRound.value = new Set();
+          winnerIds.value = [];
+          winnerAnnouncement.value = '';
+          sidePotInfo.value = '';
+
+          players.value.forEach(p => {
+            p.cards = [deck.value.pop(), deck.value.pop()];
+            p.folded = false;
+            p.allIn = false;
+            p.currentBet = 0;
+            p.totalHandInvested = 0;
+            p.lastAction = '';
+          });
+
+          triggerSharkDealPulse();
+
+          const sbIndex = (dealerIndex.value + 1) % players.value.length;
+          const bbIndex = (dealerIndex.value + 2) % players.value.length;
+
+          const sbPlayer = players.value[sbIndex];
+          const bbPlayer = players.value[bbIndex];
+
+          commitChips(sbPlayer, SMALL_BLIND);
+          sbPlayer.lastAction = 'SB $200';
+          commitChips(bbPlayer, BIG_BLIND);
+          bbPlayer.lastAction = 'BB $400';
+
+          logMySql(`INSERT INTO hands (game_id, hand_number, dealer_seat) VALUES (1, ${handNumber.value}, ${dealerIndex.value + 1});`);
+          logMySql(`INSERT INTO hand_actions (hand_id, player_id, street, action_type, amount) VALUES (${handNumber.value}, ${sbPlayer.id}, 'PREFLOP', 'POST_SB', 200), (${handNumber.value}, ${bbPlayer.id}, 'PREFLOP', 'POST_BB', 400);`);
+          logAction(`Hand #${handNumber.value} started. ${sbPlayer.name} posts $200 SB, ${bbPlayer.name} posts $400 BB.`);
+
+          updateEquities();
+
+          // UTG acts first preflop
+          activePlayerIndex.value = (bbIndex + 1) % players.value.length;
+          raiseAmount.value = Math.min(1200, maxHeroTotalBet.value);
+          broadcastCommentary.value = `Hand #${handNumber.value} dealt from the Shark Shoe! Action is on ${players.value[activePlayerIndex.value].name}.`;
+
+          if (!players.value[activePlayerIndex.value].isHero) {
+            scheduleAiTurn();
+          }
+        }
+
+        // Advance Turn or Betting Street
+        function advanceTurn() {
+          const remaining = players.value.filter(p => !p.folded);
+          if (remaining.length === 1) {
+            awardPotToSoleSurvivor(remaining[0]);
+            return;
+          }
+
+          // Check if betting round is complete
+          const activeCanBet = remaining.filter(p => !p.allIn);
+          const allMatched = activeCanBet.every(p => actedThisRound.value.has(p.id) && p.currentBet === currentHighestBet.value);
+
+          if (allMatched || activeCanBet.length === 0) {
+            progressToNextStreet();
+            return;
+          }
+
+          // Find next active seat
+          let nextIdx = (activePlayerIndex.value + 1) % players.value.length;
+          for (let i = 0; i < players.value.length; i++) {
+            const candidate = players.value[nextIdx];
+            if (!candidate.folded && !candidate.allIn) {
+              activePlayerIndex.value = nextIdx;
+              break;
+            }
+            nextIdx = (nextIdx + 1) % players.value.length;
+          }
+
+          if (players.value[activePlayerIndex.value].isHero) {
+            raiseAmount.value = minRaiseTarget.value;
+            broadcastCommentary.value = `Your move! Call $${formatChips(heroCallAmount.value)} or raise the stakes.`;
+          } else {
+            scheduleAiTurn();
+          }
+        }
+
+        // Progress Preflop -> Flop -> Turn -> River -> Showdown
+        function progressToNextStreet() {
+          // Sweep current bets into center pot
+          players.value.forEach(p => {
+            pot.value += p.currentBet;
+            p.currentBet = 0;
+            if (!p.folded && !p.allIn) p.lastAction = '';
+          });
+          currentHighestBet.value = 0;
+          lastRaiseIncrement.value = BIG_BLIND;
+          actedThisRound.value = new Set();
+
+          triggerSharkDealPulse();
+
+          if (stage.value === 'preflop') {
+            stage.value = 'flop';
+            communityCards.value.push(deck.value.pop(), deck.value.pop(), deck.value.pop());
+            const boardStr = communityCards.value.map(c => c.rank + c.suit).join(' ');
+            logMySql(`UPDATE hands SET board_cards = '${boardStr}', total_pot = ${pot.value} WHERE hand_number = ${handNumber.value};`);
+            logAction(`FLOP dealt: ${boardStr} (Pot: $${formatChips(pot.value)})`);
+            broadcastCommentary.value = `The Shark deals the Flop! Pot stands at $${formatChips(pot.value)}.`;
+          } else if (stage.value === 'flop') {
+            stage.value = 'turn';
+            communityCards.value.push(deck.value.pop());
+            const boardStr = communityCards.value.map(c => c.rank + c.suit).join(' ');
+            logMySql(`UPDATE hands SET board_cards = '${boardStr}', total_pot = ${pot.value} WHERE hand_number = ${handNumber.value};`);
+            logAction(`TURN dealt: ${boardStr} (Pot: $${formatChips(pot.value)})`);
+            broadcastCommentary.value = `Fourth street hits the felt! Action heats up on the Turn.`;
+          } else if (stage.value === 'turn') {
+            stage.value = 'river';
+            communityCards.value.push(deck.value.pop());
+            const boardStr = communityCards.value.map(c => c.rank + c.suit).join(' ');
+            logMySql(`UPDATE hands SET board_cards = '${boardStr}', total_pot = ${pot.value} WHERE hand_number = ${handNumber.value};`);
+            logAction(`RIVER dealt: ${boardStr} (Pot: $${formatChips(pot.value)})`);
+            broadcastCommentary.value = `Final card on the River! Who takes down this monster cash pot?`;
+          } else if (stage.value === 'river') {
+            resolveShowdown();
+            return;
+          }
+
+          updateEquities();
+
+          // If everyone is all-in (or only 1 player has chips left), auto-runout remaining streets
+          const activeCanBet = players.value.filter(p => !p.folded && !p.allIn);
+          if (activeCanBet.length <= 1) {
+            broadcastCommentary.value = `ALL-IN SHOWDOWN RUNOUT! Hole cards exposed on TV RFID!`;
+            setTimeout(() => progressToNextStreet(), 1150);
+            return;
+          }
+
+          // Postflop action starts left of dealer
+          let firstIdx = (dealerIndex.value + 1) % players.value.length;
+          for (let i = 0; i < players.value.length; i++) {
+            if (!players.value[firstIdx].folded && !players.value[firstIdx].allIn) {
+              activePlayerIndex.value = firstIdx;
+              break;
+            }
+            firstIdx = (firstIdx + 1) % players.value.length;
+          }
+
+          if (players.value[activePlayerIndex.value].isHero) {
+            raiseAmount.value = minRaiseTarget.value;
+          } else {
+            scheduleAiTurn();
+          }
+        }
+
+        // Player Action Executors
+        function executeFold(player) {
+          player.folded = true;
+          player.lastAction = 'FOLD';
+          actedThisRound.value.add(player.id);
+          logMySql(`INSERT INTO hand_actions (hand_id, player_id, street, action_type, amount, pot_after) VALUES (${handNumber.value}, ${player.id}, '${stage.value.toUpperCase()}', 'FOLD', 0, ${totalPot.value});`);
+          logAction(`${player.name} folds.`);
+          advanceTurn();
+        }
+
+        function executeCheckOrCall(player) {
+          const toCall = Math.max(0, currentHighestBet.value - player.currentBet);
+          if (toCall === 0) {
+            player.lastAction = 'CHECK';
+            actedThisRound.value.add(player.id);
+            playStudioSound('card');
+            logMySql(`INSERT INTO hand_actions (hand_id, player_id, street, action_type, amount, pot_after) VALUES (${handNumber.value}, ${player.id}, '${stage.value.toUpperCase()}', 'CHECK', 0, ${totalPot.value});`);
+            logAction(`${player.name} checks.`);
+          } else {
+            const paid = commitChips(player, toCall);
+            player.lastAction = player.allIn ? `ALL-IN $${formatChips(paid)}` : `CALL $${formatChips(paid)}`;
+            actedThisRound.value.add(player.id);
+            playStudioSound('chip');
+            logMySql(`UPDATE table_seats SET chips = ${player.chips} WHERE player_id = ${player.id};`);
+            logMySql(`INSERT INTO hand_actions (hand_id, player_id, street, action_type, amount, pot_after) VALUES (${handNumber.value}, ${player.id}, '${stage.value.toUpperCase()}', '${player.allIn ? 'ALL_IN' : 'CALL'}', ${paid}, ${totalPot.value});`);
+            logAction(`${player.name} calls $${formatChips(paid)}.`);
+          }
+          advanceTurn();
+        }
+
+        function executeRaiseTo(player, targetTotalBet) {
+          const clampedTarget = Math.min(targetTotalBet, player.currentBet + player.chips);
+          const raiseDiff = clampedTarget - currentHighestBet.value;
+          if (raiseDiff > lastRaiseIncrement.value) {
+            lastRaiseIncrement.value = raiseDiff;
+          }
+          const added = commitChips(player, clampedTarget - player.currentBet);
+          currentHighestBet.value = player.currentBet;
+          // Re-open action for other active players
+          actedThisRound.value = new Set([player.id]);
+          player.lastAction = player.allIn
+            ? `ALL-IN $${formatChips(player.currentBet)}`
+            : `RAISE $${formatChips(player.currentBet)}`;
+
+          playStudioSound('chip');
+          broadcastCommentary.value = `${player.name} raises to $${formatChips(player.currentBet)}!`;
+          logMySql(`UPDATE table_seats SET chips = ${player.chips} WHERE player_id = ${player.id};`);
+          logMySql(`INSERT INTO hand_actions (hand_id, player_id, street, action_type, amount, pot_after) VALUES (${handNumber.value}, ${player.id}, '${stage.value.toUpperCase()}', '${player.allIn ? 'ALL_IN' : 'RAISE'}', ${added}, ${totalPot.value});`);
+          logAction(`${player.name} raises to $${formatChips(player.currentBet)}.`);
+          advanceTurn();
+        }
+
+        // Hero UI Button Handlers
+        function heroFold() {
+          if (!isHeroTurn.value) return;
+          executeFold(hero.value);
+        }
+
+        function heroCheckOrCall() {
+          if (!isHeroTurn.value) return;
+          executeCheckOrCall(hero.value);
+        }
+
+        function heroRaise() {
+          if (!isHeroTurn.value) return;
+          const target = Math.max(minRaiseTarget.value, Math.min(raiseAmount.value, maxHeroTotalBet.value));
+          executeRaiseTo(hero.value, target);
+        }
+
+        // Smart TV Pro AI Decision Engine
+        function scheduleAiTurn() {
+          const idx = activePlayerIndex.value;
+          const ai = players.value[idx];
+          if (!ai || ai.isHero || ai.folded || ai.allIn || stage.value === 'showdown') return;
+
+          setTimeout(() => {
+            if (activePlayerIndex.value !== idx || stage.value === 'showdown') return;
+
+            const toCall = Math.max(0, currentHighestBet.value - ai.currentBet);
+            const strength = estimateHandStrength(ai.cards, communityCards.value);
+            const roll = Math.random();
+
+            // Adjust aggression by TV Pro persona
+            const aggression = ai.style === 'lag' ? 0.28 : ai.style === 'balanced' ? 0.18 : 0.12;
+
+            if (toCall === 0) {
+              if (strength > 0.62 || roll < aggression) {
+                const betSize = Math.min(ai.chips, Math.max(BIG_BLIND, Math.round((pot.value * 0.55) / 200) * 200));
+                executeRaiseTo(ai, betSize);
+              } else {
+                executeCheckOrCall(ai);
+              }
+            } else {
+              const potOdds = toCall / (totalPot.value + toCall);
+              if (strength + (roll * 0.18) < potOdds && toCall > BIG_BLIND * 2) {
+                executeFold(ai);
+              } else if ((strength > 0.78 || (roll < aggression * 0.75 && toCall < ai.chips * 0.25)) && ai.chips > toCall + BIG_BLIND) {
+                const raiseTarget = Math.min(ai.currentBet + ai.chips, currentHighestBet.value * 2 + BIG_BLIND);
+                executeRaiseTo(ai, raiseTarget);
+              } else {
+                executeCheckOrCall(ai);
+              }
+            }
+          }, 680);
+        }
+
+        // Sole Survivor Pot Award (Everyone else folded)
+        function awardPotToSoleSurvivor(winner) {
+          players.value.forEach(p => {
+            pot.value += p.currentBet;
+            p.currentBet = 0;
+          });
+          const won = pot.value;
+          winner.chips += won;
+          stage.value = 'showdown';
+          winnerIds.value = [winner.id];
+          winnerAnnouncement.value = `${winner.name} wins $${formatChips(won)} uncontested!`;
+          broadcastCommentary.value = `${winner.name} scoops $${formatChips(won)} without showdown!`;
+          playStudioSound('win');
+
+          logMySql(`UPDATE table_seats SET chips = ${winner.chips} WHERE player_id = ${winner.id};`);
+          logMySql(`UPDATE hands SET total_pot = ${won}, winner_player_id = ${winner.id}, winning_hand_desc = 'Uncontested' WHERE hand_number = ${handNumber.value};`);
+          logAction(winnerAnnouncement.value);
+        }
+
+        // Showdown Evaluator & Pot Distribution
+        function resolveShowdown() {
+          stage.value = 'showdown';
+          const contenders = players.value.filter(p => !p.folded);
+
+          let bestScore = -1;
+          let winners = [];
+          let bestDesc = '';
+
+          contenders.forEach(p => {
+            const res = evaluateBestHand([...p.cards, ...communityCards.value]);
+            p.evalResult = res;
+            if (res.score > bestScore) {
+              bestScore = res.score;
+              winners = [p];
+              bestDesc = res.name;
+            } else if (res.score === bestScore) {
+              winners.push(p);
+            }
+          });
+
+          const totalAward = pot.value;
+          const share = Math.floor(totalAward / winners.length);
+          winners.forEach((w, idx) => {
+            const extra = idx === 0 ? totalAward - share * winners.length : 0;
+            w.chips += share + extra;
+            w.winEquity = Math.round(100 / winners.length);
+            logMySql(`UPDATE table_seats SET chips = ${w.chips} WHERE player_id = ${w.id};`);
+          });
+
+          players.value.forEach(p => {
+            if (!winners.some(w => w.id === p.id)) p.winEquity = 0;
+          });
+
+          winnerIds.value = winners.map(w => w.id);
+          const names = winners.map(w => w.name).join(' & ');
+          winnerAnnouncement.value = `${names} wins $${formatChips(totalAward)} (${bestDesc})!`;
+          broadcastCommentary.value = `SHOWDOWN! ${winnerAnnouncement.value}`;
+          playStudioSound('win');
+
+          logMySql(`UPDATE hands SET total_pot = ${totalAward}, winner_player_id = ${winners[0].id}, winning_hand_desc = '${bestDesc}' WHERE hand_number = ${handNumber.value};`);
+          logAction(winnerAnnouncement.value);
+        }
+
+        // 5-to-7 Card Poker Hand Evaluator
+        function evaluateBestHand(cards) {
+          if (cards.length < 5) {
+            // Preflop pair / high card check
+            const sorted = [...cards].sort((a, b) => b.value - a.value);
+            if (sorted.length === 2 && sorted[0].value === sorted[1].value) {
+              return { score: 100 + sorted[0].value, name: `Pocket ${sorted[0].rank}s` };
+            }
+            return { score: sorted[0]?.value || 0, name: `${sorted[0]?.rank || ''} High` };
+          }
+
+          const combos = getCombinations(cards, 5);
+          let best = { score: -1, name: 'High Card' };
+          for (const five of combos) {
+            const res = scoreFiveCards(five);
+            if (res.score > best.score) best = res;
+          }
+          return best;
+        }
+
+        function getCombinations(arr, k) {
+          const results = [];
+          function helper(start, combo) {
+            if (combo.length === k) {
+              results.push([...combo]);
+              return;
+            }
+            for (let i = start; i <= arr.length - (k - combo.length); i++) {
+              combo.push(arr[i]);
+              helper(i + 1, combo);
+              combo.pop();
+            }
+          }
+          helper(0, []);
+          return results;
+        }
+
+        function scoreFiveCards(cards) {
+          const sorted = [...cards].sort((a, b) => b.value - a.value);
+          const values = sorted.map(c => c.value);
+          const suits = sorted.map(c => c.suit);
+
+          const isFlush = suits.every(s => s === suits[0]);
+
+          // Check Straight (including A-2-3-4-5 wheel)
+          let isStraight = false;
+          let straightHigh = values[0];
+          const uniqueVals = [...new Set(values)];
+          if (uniqueVals.length === 5) {
+            if (uniqueVals[0] - uniqueVals[4] === 4) {
+              isStraight = true;
+            } else if (uniqueVals.join(',') === '14,5,4,3,2') {
+              isStraight = true;
+              straightHigh = 5;
+            }
+          }
+
+          // Count frequencies
+          const counts = {};
+          values.forEach(v => { counts[v] = (counts[v] || 0) + 1; });
+          const groups = Object.entries(counts)
+            .map(([val, cnt]) => ({ val: Number(val), cnt }))
+            .sort((a, b) => b.cnt - a.cnt || b.val - a.val);
+
+          const tieBreaker = groups.reduce((acc, g, i) => acc + g.val * Math.pow(15, 4 - i), 0);
+
+          if (isFlush && isStraight) {
+            return {
+              score: 8_000_000 + straightHigh,
+              name: straightHigh === 14 ? 'Royal Flush' : 'Straight Flush'
+            };
+          }
+          if (groups[0].cnt === 4) {
+            return { score: 7_000_000 + tieBreaker, name: 'Four of a Kind' };
+          }
+          if (groups[0].cnt === 3 && groups[1].cnt === 2) {
+            return { score: 6_000_000 + tieBreaker, name: 'Full House' };
+          }
+          if (isFlush) {
+            return { score: 5_000_000 + tieBreaker, name: 'Flush' };
+          }
+          if (isStraight) {
+            return { score: 4_000_000 + straightHigh, name: 'Straight' };
+          }
+          if (groups[0].cnt === 3) {
+            return { score: 3_000_000 + tieBreaker, name: 'Three of a Kind' };
+          }
+          if (groups[0].cnt === 2 && groups[1].cnt === 2) {
+            return { score: 2_000_000 + tieBreaker, name: 'Two Pair' };
+          }
+          if (groups[0].cnt === 2) {
+            return { score: 1_000_000 + tieBreaker, name: 'One Pair' };
+          }
+          return { score: tieBreaker, name: `${sorted[0].rank} High` };
+        }
+
+        // Heuristic Hand Strength & Live TV RFID Equity Estimator
+        function estimateHandStrength(hole, board) {
+          if (!hole || hole.length < 2) return 0.3;
+          if (board.length === 0) {
+            const v1 = hole[0].value;
+            const v2 = hole[1].value;
+            const high = Math.max(v1, v2);
+            const pair = v1 === v2;
+            const suited = hole[0].suit === hole[1].suit;
+            let score = (high / 14) * 0.45 + (Math.min(v1, v2) / 14) * 0.25;
+            if (pair) score += 0.32;
+            if (suited) score += 0.06;
+            return Math.min(0.98, Math.max(0.18, score));
+          }
+          const evalObj = evaluateBestHand([...hole, ...board]);
+          return Math.min(0.99, 0.28 + (evalObj.score / 8_500_000) * 0.72);
+        }
+
+        function updateEquities() {
+          const active = players.value.filter(p => !p.folded);
+          if (active.length === 0) return;
+          const weights = active.map(p => Math.pow(estimateHandStrength(p.cards, communityCards.value), 2.2));
+          const sum = weights.reduce((a, b) => a + b, 0) || 1;
+          active.forEach((p, i) => {
+            p.winEquity = Math.max(3, Math.round((weights[i] / sum) * 100));
+          });
+        }
+
+        // Drawer & Utility Actions
+        function openDrawer(type) {
+          activeDrawer.value = type;
+          menuOpen.value = false;
+        }
+
+        function rebuyAllTo120k() {
+          players.value.forEach(p => {
+            p.chips = STARTING_CHIPS;
+            p.currentBet = 0;
+            logMySql(`UPDATE table_seats SET chips = 120000 WHERE player_id = ${p.id};`);
+          });
+          broadcastCommentary.value = 'Floor manager topped up all 6 seats to $120,000!';
+          startNewHand();
+        }
+
+        function copySqlSchema() {
+          const textarea = document.createElement('textarea');
+          textarea.value = mysqlSchemaText;
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+          copiedSql.value = true;
+          setTimeout(() => { copiedSql.value = false; }, 2200);
+        }
+
+        onMounted(() => {
+          logMySql(`INSERT INTO poker_games (show_title, small_blind, big_blind, starting_stack, max_seats) VALUES ('AFTER DAWN POKER', 200, 400, 120000, 6);`);
+          startNewHand();
+        });
+
+        return {
+          menuOpen,
+          activeDrawer,
+          showPotOddsHud,
+          cameraAngle,
+          soundEnabled,
+          copiedSql,
+          dealingPulse,
+          players,
+          handNumber,
+          dealerIndex,
+          activePlayerIndex,
+          stage,
+          communityCards,
+          totalPot,
+          sidePotInfo,
+          currentHighestBet,
+          raiseAmount,
+          minRaiseTarget,
+          maxHeroTotalBet,
+          hero,
+          isHeroTurn,
+          heroCallAmount,
+          isAllInRunout,
+          streetLabel,
+          potOddsDisplay,
+          heroHandRankLabel,
+          winnerIds,
+          winnerAnnouncement,
+          broadcastCommentary,
+          handLog,
+          mysqlLogs,
+          mysqlSchemaText,
+          seatPositionClass,
+          formatChips,
+          isRedSuit,
+          suitSymbol,
+          shouldRevealCards,
+          actionBadgeClass,
+          calcMultiplierAmount,
+          setMultiplierRaise,
+          setAllInRaise,
+          heroFold,
+          heroCheckOrCall,
+          heroRaise,
+          startNewHand,
+          rebuyAllTo120k,
+          openDrawer,
+          copySqlSchema
+        };
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>
